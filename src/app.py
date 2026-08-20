@@ -1,0 +1,31 @@
+#'/api/v1/details'
+#'/api/v1/healthz'
+
+import datetime
+import socket
+
+from flask import Flask, jsonify
+
+
+app = Flask(__name__)
+
+
+@app.route('/api/v1/info')
+
+def info():
+    return jsonify({
+        'time': datetime.datetime.now().strftime("%I:%M:%S%p  on %B %d, %Y"),
+        'hostname': socket.gethostname(),
+        'meesage': 'you are doing great humain !',
+        'deploy_on': 'kubernetes',
+        'env': 'dev',
+        'app_name': 'python-app-3'
+    })
+
+@app.route('/api/v1/healthz')
+
+def health():
+    return jsonify({'status': 'up'}),200
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000);
